@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国共产党三大法宝</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red-deep: #8B0000;
+    --red-primary: #C0392B;
+    --red-bright: #E74C3C;
+    --red-light: #FADBD8;
+    --red-pale: #FEF5F5;
+    --gold: #D4AC0D;
+    --gold-light: #F9E79F;
+    --gold-dark: #9A7D0A;
+    --ink: #1A0A0A;
+    --ink-mid: #3D1515;
+    --cream: #FDF6EC;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', sans-serif; background: #1A0000; color: var(--ink); overflow-x: hidden; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(165deg, #6B0000 0%, #A00000 35%, #C0392B 65%, #8B0000 100%);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 20px; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(212,172,13,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(212,172,13,0.06) 0%, transparent 50%);
+  }
+  .star-bg { position: absolute; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute; color: var(--gold); font-size: 14px; opacity: 0.15;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:.1;transform:scale(1)} 50%{opacity:.3;transform:scale(1.2)} }
+  .hero-emblem { font-size: 72px; margin-bottom: 20px; animation: glow 3s ease-in-out infinite; position: relative; z-index: 1; }
+  @keyframes glow { 0%,100%{filter:drop-shadow(0 0 8px rgba(212,172,13,.4))} 50%{filter:drop-shadow(0 0 20px rgba(212,172,13,.8))} }
+  .hero-subtitle-top { font-family:'Noto Serif SC',serif; font-size:13px; letter-spacing:6px; color:var(--gold); margin-bottom:12px; position:relative; z-index:1; }
+  .hero-title { font-family:'Noto Serif SC',serif; font-size:clamp(36px,7vw,72px); font-weight:900; color:white; letter-spacing:4px; line-height:1.2; text-shadow:0 4px 20px rgba(0,0,0,.5); position:relative; z-index:1; margin-bottom:16px; }
+  .hero-title span { color: var(--gold); }
+  .hero-divider { width:120px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:20px auto; position:relative; z-index:1; }
+  .hero-desc { font-size:15px; color:rgba(255,255,255,.8); max-width:600px; line-height:1.8; position:relative; z-index:1; }
+  .hero-quote { margin-top:32px; padding:20px 32px; border:1px solid rgba(212,172,13,.4); border-left:4px solid var(--gold); background:rgba(0,0,0,.25); border-radius:4px; max-width:580px; position:relative; z-index:1; }
+  .hero-quote p { font-family:'Noto Serif SC',serif; font-size:15px; color:var(--gold-light); line-height:2; letter-spacing:1px; }
+  .hero-quote cite { display:block; margin-top:8px; font-size:12px; color:rgba(255,255,255,.45); letter-spacing:2px; }
+  .scroll-hint { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.4); font-size:12px; letter-spacing:3px; animation:bounce 2s infinite; z-index:1; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* NAV */
+  .sticky-nav { position:sticky; top:0; z-index:100; background:rgba(26,0,0,.97); backdrop-filter:blur(8px); border-bottom:1px solid rgba(212,172,13,.25); display:flex; align-items:center; justify-content:center; }
+  .nav-btn { padding:14px 28px; background:none; border:none; color:rgba(255,255,255,.5); font-family:'Noto Sans SC',sans-serif; font-size:13px; letter-spacing:2px; cursor:pointer; transition:all .25s; border-bottom:2px solid transparent; }
+  .nav-btn:hover,.nav-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+  /* MAIN */
+  .main-content { background:var(--cream); }
+  .section-header { background:linear-gradient(135deg,#6B0000,#A00000); padding:56px 20px 48px; text-align:center; position:relative; overflow:hidden; }
+  .section-header::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,var(--gold),var(--gold-dark),var(--gold),transparent); }
+  .section-number { display:inline-block; font-family:'Noto Serif SC',serif; font-size:11px; letter-spacing:5px; color:var(--gold); margin-bottom:10px; }
+  .section-title { font-family:'Noto Serif SC',serif; font-size:clamp(26px,5vw,44px); font-weight:700; color:white; letter-spacing:3px; }
+  .section-title span { color:var(--gold); }
+
+  /* WEAPON CARDS */
+  .weapons-section { padding:60px 20px; max-width:1100px; margin:0 auto; }
+  .weapons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  .weapon-card { background:white; border-radius:4px; overflow:hidden; border:1px solid rgba(192,57,43,.15); transition:transform .3s,box-shadow .3s; cursor:pointer; }
+  .weapon-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(139,0,0,.18); }
+  .weapon-card-header { background:linear-gradient(135deg,var(--red-deep),var(--red-primary)); padding:28px 24px 24px; }
+  .weapon-card:nth-child(2) .weapon-card-header { background:linear-gradient(135deg,#8B1A00,#C0552B); }
+  .weapon-card:nth-child(3) .weapon-card-header { background:linear-gradient(135deg,#5C1A00,#9B3A1A); }
+  .weapon-num { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.45); margin-bottom:8px; }
+  .weapon-icon { font-size:36px; margin-bottom:12px; }
+  .weapon-name { font-family:'Noto Serif SC',serif; font-size:22px; font-weight:700; color:white; letter-spacing:2px; margin-bottom:6px; }
+  .weapon-en { font-size:11px; color:rgba(255,255,255,.45); letter-spacing:2px; }
+  .weapon-card-body { padding:24px; }
+  .weapon-desc { font-size:14px; color:#555; line-height:1.9; margin-bottom:20px; }
+  .weapon-tag { display:inline-block; background:var(--red-pale); color:var(--red-primary); border:1px solid rgba(192,57,43,.2); border-radius:2px; font-size:11px; letter-spacing:1px; padding:4px 10px; margin:3px 3px 3px 0; }
+  .weapon-detail-btn { display:block; width:100%; margin-top:20px; padding:11px; background:none; border:1.5px solid var(--red-primary); color:var(--red-primary); font-family:'Noto Sans SC',sans-serif; font-size:13px; letter-spacing:2px; cursor:pointer; transition:all .2s; border-radius:2px; }
+  .weapon-detail-btn:hover { background:var(--red-primary); color:white; }
+
+  /* DETAIL */
+  .detail-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; align-items:center; justify-content:center; padding:20px; }
+  .detail-overlay.open { display:flex; animation:fadeIn .2s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .detail-panel { background:var(--cream); max-width:680px; width:100%; max-height:80vh; overflow-y:auto; border-radius:4px; animation:slideUp .3s ease; border-top:4px solid var(--red-primary); }
+  @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .detail-top { background:linear-gradient(135deg,var(--red-deep),var(--red-primary)); padding:32px 32px 28px; position:relative; }
+  .detail-close { position:absolute; top:16px; right:16px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:white; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:16px; transition:background .2s; display:flex; align-items:center; justify-content:center; }
+  .detail-close:hover { background:rgba(255,255,255,.25); }
+  .detail-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:white; letter-spacing:3px; margin-bottom:8px; }
+  .detail-subtitle { font-size:13px; color:rgba(255,255,255,.55); letter-spacing:2px; }
+  .detail-body { padding:32px; }
+  .detail-block { margin-bottom:28px; }
+  .detail-block-title { font-family:'Noto Serif SC',serif; font-size:15px; font-weight:600; color:var(--red-deep); letter-spacing:2px; margin-bottom:12px; padding-left:12px; border-left:3px solid var(--red-primary); }
+  .detail-block p { font-size:14px; color:#444; line-height:2; }
+  .detail-block ul { list-style:none; padding:0; }
+  .detail-block ul li { font-size:14px; color:#444; line-height:1.9; padding:6px 0 6px 20px; position:relative; border-bottom:1px solid rgba(192,57,43,.08); }
+  .detail-block ul li::before { content:'◆'; position:absolute; left:0; color:var(--red-primary); font-size:8px; top:10px; }
+
+  /* TIMELINE */
+  .timeline-section { background:#1A0000; padding:60px 20px; }
+  .timeline-inner { max-width:900px; margin:0 auto; }
+  .timeline-header { text-align:center; margin-bottom:48px; }
+  .timeline-header h2 { font-family:'Noto Serif SC',serif; font-size:30px; font-weight:700; color:white; letter-spacing:3px; margin-bottom:12px; }
+  .timeline-header p { color:rgba(255,255,255,.45); font-size:13px; letter-spacing:2px; }
+  .timeline { position:relative; padding-left:40px; }
+  .timeline::before { content:''; position:absolute; left:12px; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,transparent,var(--gold),var(--gold),transparent); opacity:.4; }
+  .timeline-item { position:relative; margin-bottom:36px; opacity:0; transform:translateX(-20px); transition:opacity .6s ease,transform .6s ease; }
+  .timeline-item.visible { opacity:1; transform:translateX(0); }
+  .timeline-dot { position:absolute; left:-34px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--gold); border:2px solid #1A0000; box-shadow:0 0 8px rgba(212,172,13,.5); }
+  .timeline-year { display:inline-block; background:rgba(212,172,13,.12); border:1px solid rgba(212,172,13,.3); color:var(--gold); font-size:11px; letter-spacing:3px; padding:3px 10px; border-radius:2px; margin-bottom:8px; }
+  .timeline-event { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:600; color:white; margin-bottom:6px; }
+  .timeline-desc { font-size:13px; color:rgba(255,255,255,.5); line-height:1.8; }
+
+  /* QUIZ */
+  .quiz-section { padding:60px 20px; max-width:860px; margin:0 auto; }
+  .quiz-header { text-align:center; margin-bottom:48px; }
+  .quiz-header h2 { font-family:'Noto Serif SC',serif; font-size:30px; color:var(--red-deep); letter-spacing:3px; margin-bottom:10px; }
+  .quiz-header p { color:#888; font-size:13px; letter-spacing:2px; }
+  .quiz-progress-bar { height:4px; background:rgba(192,57,43,.1); border-radius:2px; margin-bottom:32px; overflow:hidden; }
+  .quiz-progress-fill { height:100%; background:linear-gradient(90deg,var(--red-deep),var(--red-primary)); border-radius:2px; transition:width .4s ease; }
+  .quiz-card { background:white; border:1px solid rgba(192,57,43,.1); border-radius:4px; padding:36px; margin-bottom:20px; display:none; }
+  .quiz-card.active { display:block; animation:fadeIn .3s ease; }
+  .quiz-q-num { font-size:11px; letter-spacing:3px; color:var(--red-primary); margin-bottom:10px; }
+  .quiz-question { font-family:'Noto Serif SC',serif; font-size:18px; color:var(--ink); line-height:1.8; margin-bottom:28px; letter-spacing:1px; }
+  .quiz-options { display:flex; flex-direction:column; gap:10px; }
+  .quiz-option { padding:14px 20px; border:1.5px solid rgba(192,57,43,.2); border-radius:3px; background:var(--red-pale); color:var(--ink-mid); font-family:'Noto Sans SC',sans-serif; font-size:14px; cursor:pointer; transition:all .2s; text-align:left; letter-spacing:.5px; line-height:1.6; }
+  .quiz-option:hover:not(:disabled) { border-color:var(--red-primary); background:white; color:var(--red-deep); }
+  .quiz-option.correct { background:#EAF7EE; border-color:#2ECC71; color:#1A6B3C; }
+  .quiz-option.wrong { background:#FCF3F3; border-color:var(--red-primary); color:var(--red-deep); }
+  .quiz-option:disabled { cursor:not-allowed; }
+  .quiz-feedback { margin-top:20px; padding:16px 20px; border-radius:3px; font-size:14px; line-height:1.8; display:none; }
+  .quiz-feedback.show { display:block; animation:fadeIn .25s ease; }
+  .quiz-feedback.correct { background:#EAF7EE; color:#1A6B3C; border:1px solid #A3DFBC; }
+  .quiz-feedback.wrong { background:#FCF3F3; color:var(--red-deep); border:1px solid rgba(192,57,43,.3); }
+  .quiz-nav { display:flex; justify-content:space-between; align-items:center; margin-top:28px; }
+  .quiz-btn { padding:11px 28px; border:1.5px solid var(--red-primary); background:none; color:var(--red-primary); font-family:'Noto Sans SC',sans-serif; font-size:13px; letter-spacing:2px; cursor:pointer; transition:all .2s; border-radius:2px; }
+  .quiz-btn:hover { background:var(--red-primary); color:white; }
+  .quiz-btn:disabled { opacity:.3; pointer-events:none; }
+  .quiz-btn.primary { background:var(--red-primary); color:white; }
+  .quiz-btn.primary:hover { background:var(--red-deep); border-color:var(--red-deep); }
+  .quiz-score-panel { display:none; text-align:center; padding:48px 32px; background:white; border:1px solid rgba(192,57,43,.1); border-radius:4px; }
+  .quiz-score-panel.show { display:block; animation:fadeIn .4s ease; }
+  .score-circle { width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,var(--red-deep),var(--red-primary)); display:flex; align-items:center; justify-content:center; flex-direction:column; margin:0 auto 24px; }
+  .score-num { font-family:'Noto Serif SC',serif; font-size:36px; font-weight:900; color:white; line-height:1; }
+  .score-denom { font-size:13px; color:rgba(255,255,255,.6); letter-spacing:2px; }
+  .score-label { font-family:'Noto Serif SC',serif; font-size:22px; color:var(--red-deep); letter-spacing:3px; margin-bottom:12px; }
+  .score-msg { font-size:14px; color:#666; line-height:1.9; margin-bottom:28px; max-width:420px; margin-left:auto; margin-right:auto; }
+
+  /* COMPARE */
+  .compare-section { background:#F9F0F0; padding:60px 20px; }
+  .compare-inner { max-width:1000px; margin:0 auto; }
+  .compare-header { text-align:center; margin-bottom:40px; }
+  .compare-header h2 { font-family:'Noto Serif SC',serif; font-size:28px; color:var(--red-deep); letter-spacing:3px; margin-bottom:10px; }
+  .compare-table { width:100%; border-collapse:collapse; background:white; border-radius:4px; overflow:hidden; border:1px solid rgba(192,57,43,.15); }
+  .compare-table thead tr { background:linear-gradient(135deg,var(--red-deep),var(--red-primary)); }
+  .compare-table thead th { font-family:'Noto Serif SC',serif; font-size:14px; font-weight:600; color:white; letter-spacing:2px; padding:18px 20px; text-align:left; }
+  .compare-table tbody tr { border-bottom:1px solid rgba(192,57,43,.08); transition:background .15s; }
+  .compare-table tbody tr:hover { background:var(--red-pale); }
+  .compare-table tbody td { padding:16px 20px; font-size:13px; color:#444; line-height:1.8; vertical-align:top; }
+  .compare-table tbody td:first-child { font-family:'Noto Serif SC',serif; font-weight:600; color:var(--red-deep); font-size:15px; letter-spacing:1px; white-space:nowrap; }
+
+  /* FOOTER */
+  .footer { background:#0D0000; text-align:center; padding:40px 20px; border-top:1px solid rgba(212,172,13,.2); }
+  .footer-star { color:var(--gold); font-size:24px; margin-bottom:12px; }
+  .footer p { font-size:12px; color:rgba(255,255,255,.25); letter-spacing:3px; }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#1A0000; }
+  ::-webkit-scrollbar-thumb { background:rgba(192,57,43,.5); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="star-bg" id="starBg"></div>
+  <div class="hero-emblem">☆</div>
+  <div class="hero-subtitle-top">中国共产党核心理论</div>
+  <h1 class="hero-title">三大<span>法宝</span></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">统一战线、武装斗争、党的建设——毛泽东同志总结中国革命历史经验，提炼出中国共产党取得革命胜利的三件宝贵思想武器</p>
+  <div class="hero-quote">
+    <p>「一个有纪律的，有马克思列宁主义的理论武装的，采取自我批评方法的，联系人民群众的党。一个由这样的党领导的军队。一个由这样的党领导的各革命阶级各革命派别的统一战线。这三件是我们战胜敌人的主要武器。」</p>
+    <cite>——毛泽东《〈共产党人〉发刊词》（1939年）</cite>
+  </div>
+  <div class="scroll-hint">↓ 向下滚动探索</div>
+</section>
+
+<nav class="sticky-nav">
+  <button class="nav-btn active" onclick="navClick(this,'weapons')">三大法宝</button>
+  <button class="nav-btn" onclick="navClick(this,'timeline')">历史脉络</button>
+  <button class="nav-btn" onclick="navClick(this,'compare')">对比总览</button>
+  <button class="nav-btn" onclick="navClick(this,'quiz')">知识测验</button>
+</nav>
+
+<div class="main-content">
+
+  <div id="weapons">
+    <div class="section-header">
+      <span class="section-number">SECTION 01</span>
+      <h2 class="section-title">三大<span>法宝</span>详解</h2>
+    </div>
+    <div class="weapons-section">
+      <div class="weapons-grid">
+        <div class="weapon-card" onclick="openDetail(0)">
+          <div class="weapon-card-header">
+            <div class="weapon-num">第 一 宝</div>
+            <div class="weapon-icon">🤝</div>
+            <div class="weapon-name">统一战线</div>
+            <div class="weapon-en">UNITED FRONT</div>
+          </div>
+          <div class="weapon-card-body">
+            <p class="weapon-desc">团结一切可以团结的力量，孤立敌人，实现最广泛的革命联合。是中国共产党处理与各阶级、各党派关系的基本政策与策略。</p>
+            <span class="weapon-tag">工农联盟</span>
+            <span class="weapon-tag">各阶级团结</span>
+            <span class="weapon-tag">孤立敌人</span>
+            <button class="weapon-detail-btn" onclick="event.stopPropagation();openDetail(0)">深入了解 →</button>
+          </div>
+        </div>
+        <div class="weapon-card" onclick="openDetail(1)">
+          <div class="weapon-card-header">
+            <div class="weapon-num">第 二 宝</div>
+            <div class="weapon-icon">⚔️</div>
+            <div class="weapon-name">武装斗争</div>
+            <div class="weapon-en">ARMED STRUGGLE</div>
+          </div>
+          <div class="weapon-card-body">
+            <p class="weapon-desc">以革命暴力对抗反革命暴力，是中国革命的主要斗争形式。没有革命的武装力量，就不可能推翻帝国主义和封建主义的反动统治。</p>
+            <span class="weapon-tag">人民军队</span>
+            <span class="weapon-tag">游击战争</span>
+            <span class="weapon-tag">人民战争</span>
+            <button class="weapon-detail-btn" onclick="event.stopPropagation();openDetail(1)">深入了解 →</button>
+          </div>
+        </div>
+        <div class="weapon-card" onclick="openDetail(2)">
+          <div class="weapon-card-header">
+            <div class="weapon-num">第 三 宝</div>
+            <div class="weapon-icon">⭐</div>
+            <div class="weapon-name">党的建设</div>
+            <div class="weapon-en">PARTY BUILDING</div>
+          </div>
+          <div class="weapon-card-body">
+            <p class="weapon-desc">建设一个有马克思列宁主义理论武装、采取批评与自我批评方法、密切联系群众的党，是革命事业取得胜利的根本保证。</p>
+            <span class="weapon-tag">思想建设</span>
+            <span class="weapon-tag">组织建设</span>
+            <span class="weapon-tag">作风建设</span>
+            <button class="weapon-detail-btn" onclick="event.stopPropagation();openDetail(2)">深入了解 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="timeline">
+    <div class="timeline-section">
+      <div class="timeline-inner">
+        <div class="timeline-header">
+          <h2>历史脉络</h2>
+          <p>三大法宝的形成与发展</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1921年</span><div class="timeline-event">中国共产党成立</div><div class="timeline-desc">中国共产党在上海召开第一次全国代表大会，宣告成立，正式开始党的建设探索。</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1924—1927年</span><div class="timeline-event">第一次国共合作（大革命时期）</div><div class="timeline-desc">建立以国共合作为基础的革命统一战线，推进北伐战争，是统一战线思想的初步实践。</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1927年</span><div class="timeline-event">南昌起义与秋收起义</div><div class="timeline-desc">大革命失败后，党高举武装斗争旗帜，南昌起义打响了武装反抗国民党反动统治的第一枪，人民军队建设正式起步。</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1935年</span><div class="timeline-event">遵义会议</div><div class="timeline-desc">确立了毛泽东在党中央的领导地位，党的建设走向成熟，是党的历史上生死攸关的转折点。</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1937—1945年</span><div class="timeline-event">抗日战争时期</div><div class="timeline-desc">建立最广泛的抗日民族统一战线，以游击战为主要作战形式开展武装斗争，三大法宝在抗战中得到全面运用与发展。</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1939年</span><div class="timeline-event">毛泽东正式提出"三大法宝"</div><div class="timeline-desc">毛泽东在《〈共产党人〉发刊词》中明确将统一战线、武装斗争、党的建设概括为中国共产党战胜敌人的三件法宝。</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><span class="timeline-year">1949年</span><div class="timeline-event">中华人民共和国成立</div><div class="timeline-desc">三大法宝指引中国共产党领导人民取得新民主主义革命的伟大胜利，中华人民共和国宣告成立。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="compare">
+    <div class="compare-section">
+      <div class="compare-inner">
+        <div class="compare-header">
+          <h2>三大法宝对比总览</h2>
+          <p style="color:#888;font-size:13px;letter-spacing:2px;">系统梳理三者的核心要素</p>
+        </div>
+        <table class="compare-table">
+          <thead><tr><th>法宝</th><th>核心内涵</th><th>主要内容</th><th>历史作用</th></tr></thead>
+          <tbody>
+            <tr><td>统一战线</td><td>团结一切可以团结的力量，孤立并打击主要敌人</td><td>工农联盟为基础，各革命阶级联合；以最大多数对最少数</td><td>极大扩展革命力量，孤立了帝国主义和封建地主阶级</td></tr>
+            <tr><td>武装斗争</td><td>以革命暴力对抗反革命暴力，是中国革命的主要斗争形式</td><td>建立人民军队；农村包围城市、武装夺取政权的道路</td><td>推翻了帝国主义、封建主义、官僚资本主义三座大山</td></tr>
+            <tr><td>党的建设</td><td>建设有纪律、有理论武装、联系群众的马克思主义政党</td><td>思想建设为核心，组织建设为关键，作风建设为保证</td><td>确保党始终走在时代前列，保持革命纯洁性和战斗力</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz">
+    <div class="section-header">
+      <span class="section-number">SECTION 04</span>
+      <h2 class="section-title">知识<span>测验</span></h2>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">
+        <h2>自我检测</h2>
+        <p>共 6 题，检验你对三大法宝的掌握程度</p>
+      </div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+
+      <div class="quiz-card active" id="q0">
+        <div class="quiz-q-num">第 01 题 / 共 06 题</div>
+        <div class="quiz-question">毛泽东在哪篇文章中正式提出了"三大法宝"的概念？</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answer(0,0,1)">A. 《新民主主义论》</button>
+          <button class="quiz-option" onclick="answer(0,1,1)">B. 《〈共产党人〉发刊词》</button>
+          <button class="quiz-option" onclick="answer(0,2,1)">C. 《论持久战》</button>
+          <button class="quiz-option" onclick="answer(0,3,1)">D. 《矛盾论》</button>
+        </div>
+        <div class="quiz-feedback" id="fb0"></div>
+      </div>
+
+      <div class="quiz-card" id="q1">
+        <div class="quiz-q-num">第 02 题 / 共 06 题</div>
+        <div class="quiz-question">在三大法宝中，被视为"中心一环"和最根本保证的是哪一项？</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answer(1,0,2)">A. 统一战线</button>
+          <button class="quiz-option" onclick="answer(1,1,2)">B. 武装斗争</button>
+          <button class="quiz-option" onclick="answer(1,2,2)">C. 党的建设</button>
+          <button class="quiz-option" onclick="answer(1,3,2)">D. 群众运动</button>
+        </div>
+        <div class="quiz-feedback" id="fb1"></div>
+      </div>
+
+      <div class="quiz-card" id="q2">
+        <div class="quiz-q-num">第 03 题 / 共 06 题</div>
+        <div class="quiz-question">统一战线的阶级基础是什么？</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answer(2,0,0)">A. 工农联盟</button>
+          <button class="quiz-option" onclick="answer(2,1,0)">B. 工商联合</button>
+          <button class="quiz-option" onclick="answer(2,2,0)">C. 知识分子联盟</button>
+          <button class="quiz-option" onclick="answer(2,3,0)">D. 军民联合</button>
+        </div>
+        <div class="quiz-feedback" id="fb2"></div>
+      </div>
+
+      <div class="quiz-card" id="q3">
+        <div class="quiz-q-num">第 04 题 / 共 06 题</div>
+        <div class="quiz-question">以下哪项不属于党的建设的主要内容？</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answer(3,0,3)">A. 思想建设</button>
+          <button class="quiz-option" onclick="answer(3,1,3)">B. 组织建设</button>
+          <button class="quiz-option" onclick="answer(3,2,3)">C. 作风建设</button>
+          <button class="quiz-option" onclick="answer(3,3,3)">D. 军事建设</button>
+        </div>
+        <div class="quiz-feedback" id="fb3"></div>
+      </div>
+
+      <div class="quiz-card" id="q4">
+        <div class="quiz-q-num">第 05 题 / 共 06 题</div>
+        <div class="quiz-question">"三大法宝"是在哪一历史时期被正式提出和系统阐述的？</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answer(4,0,1)">A. 大革命时期（1924-1927年）</button>
+          <button class="quiz-option" onclick="answer(4,1,1)">B. 抗日战争时期（1937-1945年）</button>
+          <button class="quiz-option" onclick="answer(4,2,1)">C. 解放战争时期（1945-1949年）</button>
+          <button class="quiz-option" onclick="answer(4,3,1)">D. 土地革命战争时期（1927-1937年）</button>
+        </div>
+        <div class="quiz-feedback" id="fb4"></div>
+      </div>
+
+      <div class="quiz-card" id="q5">
+        <div class="quiz-q-num">第 06 题 / 共 06 题</div>
+        <div class="quiz-question">下列关于三大法宝相互关系的说法，最准确的是？</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="answer(5,0,2)">A. 三者相互独立，各自发挥作用</button>
+          <button class="quiz-option" onclick="answer(5,1,2)">B. 武装斗争是核心，其他两者服从于它</button>
+          <button class="quiz-option" onclick="answer(5,2,2)">C. 三者相互依存，党的领导是统帅，统一战线和武装斗争是两个基本武器</button>
+          <button class="quiz-option" onclick="answer(5,3,2)">D. 统一战线为基础，其余两者从属于它</button>
+        </div>
+        <div class="quiz-feedback" id="fb5"></div>
+      </div>
+
+      <div class="quiz-score-panel" id="scorePanelEl">
+        <div class="score-circle">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-denom">/ 6</div>
+        </div>
+        <div class="score-label" id="scoreLabel"></div>
+        <div class="score-msg" id="scoreMsg"></div>
+        <button class="quiz-btn primary" onclick="restartQuiz()">重新测验</button>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="quiz-btn" id="prevBtn" onclick="prevQ()" disabled>← 上一题</button>
+        <span style="color:#aaa;font-size:12px;letter-spacing:2px;" id="qStatus">01 / 06</span>
+        <button class="quiz-btn primary" id="nextBtn" onclick="nextQ()" disabled>下一题 →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DETAIL OVERLAY -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail(event)">
+  <div class="detail-panel" onclick="event.stopPropagation()">
+    <div class="detail-top">
+      <button class="detail-close" onclick="closeDetailPanel()">✕</button>
+      <div class="detail-title" id="dtTitle"></div>
+      <div class="detail-subtitle" id="dtSubtitle"></div>
+    </div>
+    <div class="detail-body" id="dtBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-star">★</div>
+  <p>中国共产党三大法宝知识学习平台</p>
+</footer>
+
+<script>
+(function(){
+  const bg=document.getElementById('starBg');
+  for(let i=0;i<50;i++){
+    const s=document.createElement('span');
+    s.className='star'; s.textContent='★';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.fontSize=(8+Math.random()*14)+'px';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    s.style.animationDuration=(2+Math.random()*4)+'s';
+    bg.appendChild(s);
+  }
+})();
+
+function navClick(btn,id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+const details=[
+  {
+    title:'统一战线',subtitle:'UNITED FRONT · 第一法宝',
+    body:`<div class="detail-block"><div class="detail-block-title">基本含义</div><p>统一战线是指无产阶级及其政党为实现一定时期的战略目标，与其他阶级、阶层、政党或政治力量结成的政治联盟。在中国革命中，即以工农联盟为基础，团结一切可以团结的阶级和阶层，共同反对主要敌人。</p></div><div class="detail-block"><div class="detail-block-title">历史形态</div><ul><li>大革命时期（1924-1927年）：建立国共合作的革命统一战线，推动北伐</li><li>土地革命时期（1927-1937年）：建立工农民主统一战线</li><li>抗日战争时期（1937-1945年）：建立以国共合作为基础的抗日民族统一战线</li><li>解放战争时期（1945-1949年）：建立人民民主统一战线</li></ul></div><div class="detail-block"><div class="detail-block-title">核心原则</div><ul><li>坚持独立自主原则，保持党的独立性</li><li>依靠工农联盟为基础和主体</li><li>又联合又斗争，以斗争求团结</li><li>发展进步力量，争取中间力量，孤立顽固力量</li></ul></div><div class="detail-block"><div class="detail-block-title">当代意义</div><p>统一战线思想在新时代发展为爱国统一战线，包括各民主党派、无党派人士、各族各界人士以及香港、澳门、台湾同胞和海外侨胞，是中国特色社会主义事业的重要法宝。</p></div>`
+  },
+  {
+    title:'武装斗争',subtitle:'ARMED STRUGGLE · 第二法宝',
+    body:`<div class="detail-block"><div class="detail-block-title">基本含义</div><p>武装斗争是指革命阶级运用军事手段夺取政权、反抗反动统治阶级暴力压迫的斗争形式。毛泽东指出"枪杆子里面出政权"，在中国半殖民地半封建社会的条件下，武装斗争是中国革命的主要斗争形式。</p></div><div class="detail-block"><div class="detail-block-title">道路与战略</div><ul><li>农村包围城市、武装夺取政权的中国革命道路</li><li>建立革命根据地，以农村为战略基地</li><li>游击战争和运动战相结合的战术体系</li><li>人民战争思想：兵民是胜利之本</li></ul></div><div class="detail-block"><div class="detail-block-title">军队建设原则</div><ul><li>党对军队的绝对领导（党指挥枪）</li><li>官兵一致，军民一致</li><li>政治工作是人民军队的生命线</li><li>全心全意为人民服务是军队的宗旨</li></ul></div><div class="detail-block"><div class="detail-block-title">历史意义</div><p>人民军队经历北伐战争、土地革命、抗日战争、解放战争，最终推翻了帝国主义、封建主义和官僚资本主义三座大山，建立了人民民主专政的中华人民共和国。</p></div>`
+  },
+  {
+    title:'党的建设',subtitle:'PARTY BUILDING · 第三法宝',
+    body:`<div class="detail-block"><div class="detail-block-title">基本含义</div><p>党的建设是指无产阶级政党在长期革命和建设实践中，不断加强和改进自身建设，保持先进性和纯洁性的一系列理论与实践。毛泽东称之为"伟大的工程"，是三大法宝中的"中心一环"。</p></div><div class="detail-block"><div class="detail-block-title">主要内容</div><ul><li>思想建设：以马克思列宁主义武装全党，是党的建设的核心</li><li>组织建设：民主集中制原则，建立严密的党的组织体系</li><li>作风建设：理论联系实际、密切联系群众、批评与自我批评三大作风</li><li>纪律建设：严明党纪，统一思想、统一意志、统一行动</li><li>制度建设：健全党内制度，保证党的建设科学化</li></ul></div><div class="detail-block"><div class="detail-block-title">延安整风运动</div><p>1942-1945年的延安整风运动是党的建设史上的重要里程碑，确立了实事求是的思想路线，反对主观主义、宗派主义和党八股，从思想上、组织上为夺取抗战胜利奠定了基础。</p></div><div class="detail-block"><div class="detail-block-title">新时代发展</div><p>新时代党的建设总要求：坚持和加强党的全面领导，坚持党要管党、全面从严治党，以政治建设为统领，全面推进政治建设、思想建设、组织建设、作风建设、纪律建设，把制度建设贯穿其中，深入推进反腐败斗争。</p></div>`
+  }
+];
+
+function openDetail(idx){
+  const d=details[idx];
+  document.getElementById('dtTitle').textContent=d.title;
+  document.getElementById('dtSubtitle').textContent=d.subtitle;
+  document.getElementById('dtBody').innerHTML=d.body;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDetail(e){ if(e.target===document.getElementById('detailOverlay')) closeDetailPanel(); }
+function closeDetailPanel(){ document.getElementById('detailOverlay').classList.remove('open'); document.body.style.overflow=''; }
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.2});
+document.querySelectorAll('.timeline-item').forEach(el=>observer.observe(el));
+
+const explanations=[
+  '正确！毛泽东在1939年10月撰写的《〈共产党人〉发刊词》中，正式将统一战线、武装斗争、党的建设概括为中国共产党的三大法宝。',
+  '正确！党的建设是三大法宝的"中心一环"，是统一战线和武装斗争的领导核心和根本保证。',
+  '正确！统一战线的阶级基础是工农联盟，工人阶级是革命的领导阶级，农民阶级是最可靠的同盟军。',
+  '正确！军事建设不是党的建设的主要内容。党的建设主要包括思想建设、组织建设和作风建设三个基本方面。',
+  '正确！"三大法宝"是在抗日战争时期（1939年）被毛泽东正式提出，是对党18年革命经验的系统总结。',
+  '正确！三大法宝是有机统一的整体：党的建设是"中心一环"，统一战线和武装斗争是两个基本武器，三者相互依存、相互促进。'
+];
+const wrongExplanations=[
+  '答案不正确。正确答案是《〈共产党人〉发刊词》（1939年），毛泽东在此文中正式提出三大法宝。',
+  '答案不正确。党的建设才是三大法宝中处于"中心一环"地位的核心，是统一战线和武装斗争的领导核心。',
+  '答案不正确。统一战线的阶级基础是工农联盟，即工人阶级与农民阶级的联盟，这是统一战线的核心。',
+  '答案不正确。军事建设不属于党的建设的主要内容。党的建设主要指思想建设、组织建设和作风建设。',
+  '答案不正确。"三大法宝"的概念是在抗日战争时期（1939年）由毛泽东在《〈共产党人〉发刊词》中正式提出。',
+  '答案不正确。三大法宝是有机统一的整体，党的建设是统帅，三者相互依存，缺一不可。'
+];
+
+let currentQ=0, answered=new Array(6).fill(false), scores=0;
+
+function answer(qIdx,optIdx,correctIdx){
+  if(answered[qIdx]) return;
+  answered[qIdx]=true;
+  const card=document.getElementById('q'+qIdx);
+  const options=card.querySelectorAll('.quiz-option');
+  const fb=document.getElementById('fb'+qIdx);
+  options.forEach(o=>o.disabled=true);
+  if(optIdx===correctIdx){ options[optIdx].classList.add('correct'); fb.className='quiz-feedback correct show'; fb.innerHTML='✓ '+explanations[qIdx]; scores++; }
+  else { options[optIdx].classList.add('wrong'); options[correctIdx].classList.add('correct'); fb.className='quiz-feedback wrong show'; fb.innerHTML='✗ '+wrongExplanations[qIdx]; }
+  document.getElementById('nextBtn').disabled=false;
+  updateProgress();
+  if(currentQ===5) document.getElementById('nextBtn').textContent='查看结果 →';
+}
+
+function nextQ(){
+  if(currentQ<5){ document.getElementById('q'+currentQ).classList.remove('active'); currentQ++; document.getElementById('q'+currentQ).classList.add('active'); document.getElementById('prevBtn').disabled=false; document.getElementById('nextBtn').disabled=!answered[currentQ]; document.getElementById('qStatus').textContent=String(currentQ+1).padStart(2,'0')+' / 06'; if(currentQ===5&&answered[currentQ]) document.getElementById('nextBtn').textContent='查看结果 →'; }
+  else showScore();
+}
+
+function prevQ(){
+  if(currentQ>0){ document.getElementById('q'+currentQ).classList.remove('active'); currentQ--; document.getElementById('q'+currentQ).classList.add('active'); document.getElementById('prevBtn').disabled=currentQ===0; document.getElementById('nextBtn').disabled=!answered[currentQ]; document.getElementById('nextBtn').textContent=currentQ===5?'查看结果 →':'下一题 →'; document.getElementById('qStatus').textContent=String(currentQ+1).padStart(2,'0')+' / 06'; }
+}
+
+function updateProgress(){ document.getElementById('progressFill').style.width=(answered.filter(Boolean).length/6*100)+'%'; }
+
+function showScore(){
+  document.querySelectorAll('.quiz-card').forEach(c=>c.classList.remove('active'));
+  document.querySelector('.quiz-nav').style.display='none';
+  const panel=document.getElementById('scorePanelEl'); panel.classList.add('show');
+  document.getElementById('scoreNum').textContent=scores;
+  let label,msg;
+  if(scores===6){label='满分！优秀';msg='你对三大法宝的掌握非常扎实！对统一战线、武装斗争、党的建设的历史背景与核心内涵都有深刻理解。';}
+  else if(scores>=4){label='良好掌握';msg='你对三大法宝有较好的了解，建议回顾答错的题目，进一步深化对相关知识点的理解。';}
+  else if(scores>=2){label='继续努力';msg='你对三大法宝有初步认识，建议重新仔细阅读各法宝的详细介绍，加强理解与记忆。';}
+  else{label='需要加强';msg='建议从头仔细学习三大法宝的核心内容，点击各法宝卡片深入了解详细内容后再来挑战！';}
+  document.getElementById('scoreLabel').textContent=label;
+  document.getElementById('scoreMsg').textContent=msg;
+}
+
+function restartQuiz(){
+  currentQ=0; scores=0; answered=new Array(6).fill(false);
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('scorePanelEl').classList.remove('show');
+  document.querySelector('.quiz-nav').style.display='flex';
+  document.getElementById('prevBtn').disabled=true;
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('nextBtn').textContent='下一题 →';
+  document.getElementById('qStatus').textContent='01 / 06';
+  document.querySelectorAll('.quiz-card').forEach((c,i)=>{
+    c.classList.remove('active');
+    c.querySelectorAll('.quiz-option').forEach(o=>{o.disabled=false;o.classList.remove('correct','wrong');});
+    const fb=document.getElementById('fb'+i); fb.className='quiz-feedback'; fb.innerHTML='';
+  });
+  document.getElementById('q0').classList.add('active');
+}
+</script>
+</body>
+</html>
